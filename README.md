@@ -15,9 +15,9 @@ It uses:
 ## Project Structure
 
 - `api.py`: FastAPI app with health check and prediction endpoints
-- `retrain_models.py`: trains models and saves `.pkl` artifacts
+- `retrain_models.py`: trains models and saves `.pkl` files in project root
 - `defects_data.csv`: source dataset (tracked by DVC)
-- `artifacts/`: trained model files (tracked by DVC)
+- `repair_cost_*.pkl`, `severity_*.pkl`: trained model files (tracked by DVC)
 - `web/index.html`: basic web UI served from `/`
 - `requirements-api.txt`: API dependencies
 
@@ -48,14 +48,15 @@ conda install -n mlops-eda cffi -y
 DVC has been initialized and tracking is configured for:
 
 - `defects_data.csv` via `defects_data.csv.dvc`
-- `artifacts/` via `artifacts.dvc`
+- root-level model files via individual `.dvc` files
 
 Useful DVC commands:
 
 ```powershell
 dvc status
 dvc add defects_data.csv
-dvc add artifacts
+dvc add repair_cost_LinearRegression.pkl
+dvc add severity_LogisticRegression.pkl
 dvc repro   # if/when you add dvc.yaml pipelines
 ```
 
@@ -64,7 +65,7 @@ dvc repro   # if/when you add dvc.yaml pipelines
 After data or artifact changes:
 
 ```powershell
-git add .dvc .dvcignore .gitignore defects_data.csv.dvc artifacts.dvc
+git add .dvc .dvcignore .gitignore defects_data.csv.dvc repair_cost_LinearRegression.pkl.dvc severity_LogisticRegression.pkl.dvc
 git commit -m "Track updated data/artifacts with DVC"
 ```
 
@@ -81,13 +82,14 @@ Run:
 python retrain_models.py
 ```
 
-This creates/updates model artifacts inside `artifacts/`.
+This creates/updates model `.pkl` files in the project root.
 
 After retraining, update DVC metadata:
 
 ```powershell
-dvc add artifacts
-git add artifacts.dvc .gitignore
+dvc add repair_cost_LinearRegression.pkl
+dvc add severity_LogisticRegression.pkl
+git add *.dvc .gitignore
 git commit -m "Update model artifacts"
 ```
 

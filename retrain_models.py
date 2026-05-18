@@ -1,4 +1,3 @@
-import os
 import pickle
 
 import numpy as np
@@ -13,9 +12,6 @@ from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder
 
 DATA_PATH = "defects_data.csv"
-ARTIFACTS_DIR = "artifacts"
-
-os.makedirs(ARTIFACTS_DIR, exist_ok=True)
 
 df = pd.read_csv(DATA_PATH)
 if "defect_date" in df.columns:
@@ -89,7 +85,7 @@ for name, mdl in reg_models.items():
         best_reg_name = name
         best_reg_pipe = pipe
 
-reg_path = os.path.join(ARTIFACTS_DIR, f"repair_cost_{best_reg_name}.pkl")
+reg_path = f"repair_cost_{best_reg_name}.pkl"
 with open(reg_path, "wb") as f:
     pickle.dump(best_reg_pipe, f)
 
@@ -158,7 +154,7 @@ for name, mdl in clf_models.items():
         best_clf_name = name
         best_clf_pipe = pipe
 
-clf_path = os.path.join(ARTIFACTS_DIR, f"severity_{best_clf_name}.pkl")
+clf_path = f"severity_{best_clf_name}.pkl"
 with open(clf_path, "wb") as f:
     pickle.dump(best_clf_pipe, f)
 

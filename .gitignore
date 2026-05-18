@@ -51,10 +51,8 @@ Thumbs.db
 *.tmp
 *.temp
 
-# Project-generated model artifacts
-artifacts/*.pkl
-
 # Local web cache/build outputs (if any in future)
 web/.cache/
-/artifacts
 /defects_data.csv
+/repair_cost_LinearRegression.pkl
+/severity_LogisticRegression.pkl

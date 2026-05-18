@@ -1,0 +1,5 @@
+outs:
+- md5: e787f4df31076bd36bb27901469b6f8b
+  size: 3192
+  hash: md5
+  path: severity_LogisticRegression.pkl

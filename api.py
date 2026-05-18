@@ -10,7 +10,7 @@ from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
-ARTIFACTS_DIR = "artifacts"
+MODEL_SEARCH_DIR = "."
 
 REPAIR_FEATURES = [
     "product_id",
@@ -43,7 +43,7 @@ app = FastAPI(title="Defects ML API", version="1.0.0")
 
 
 def _find_model(pattern: str) -> str:
-    files = sorted(glob.glob(os.path.join(ARTIFACTS_DIR, pattern)))
+    files = sorted(glob.glob(os.path.join(MODEL_SEARCH_DIR, pattern)))
     if not files:
         raise FileNotFoundError(f"No model found for pattern: {pattern}")
     return files[0]

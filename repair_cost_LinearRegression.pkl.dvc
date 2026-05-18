@@ -1,0 +1,5 @@
+outs:
+- md5: 55b73a2b23dc2a3a474a7fb0ea68a6a7
+  size: 2899
+  hash: md5
+  path: repair_cost_LinearRegression.pkl
