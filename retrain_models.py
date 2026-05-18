@@ -1,17 +1,22 @@
 import pickle
 
+import mlflow
+import mlflow.sklearn
 import numpy as np
 import pandas as pd
 from sklearn.compose import ColumnTransformer
 from sklearn.ensemble import RandomForestClassifier, RandomForestRegressor
 from sklearn.impute import SimpleImputer
 from sklearn.linear_model import LinearRegression, LogisticRegression
-from sklearn.metrics import f1_score, mean_squared_error
+from sklearn.metrics import f1_score, mean_squared_error, precision_score, recall_score
 from sklearn.model_selection import train_test_split
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder
 
 DATA_PATH = "defects_data.csv"
+EXPERIMENT_NAME = "defect_prediction"
+
+mlflow.set_experiment(EXPERIMENT_NAME)
 
 df = pd.read_csv(DATA_PATH)
 if "defect_date" in df.columns:
@@ -76,10 +81,18 @@ best_reg_pipe = None
 best_rmse = float("inf")
 
 for name, mdl in reg_models.items():
-    pipe = Pipeline(steps=[("preprocess", pre_reg), ("model", mdl)])
-    pipe.fit(Xr_train, yr_train)
-    pred = pipe.predict(Xr_test)
-    rmse = float(np.sqrt(mean_squared_error(yr_test, pred)))
+    with mlflow.start_run(run_name=f"repair_cost_{name}"):
+        pipe = Pipeline(steps=[("preprocess", pre_reg), ("model", mdl)])
+        pipe.fit(Xr_train, yr_train)
+        pred = pipe.predict(Xr_test)
+        rmse = float(np.sqrt(mean_squared_error(yr_test, pred)))
+
+        mlflow.log_param("task", "repair_cost_regression")
+        mlflow.log_param("model_name", name)
+        mlflow.log_param("test_size", 0.2)
+        mlflow.log_metric("rmse", rmse)
+        mlflow.sklearn.log_model(pipe, name="model")
+
     if rmse < best_rmse:
         best_rmse = rmse
         best_reg_name = name
@@ -145,10 +158,22 @@ best_clf_pipe = None
 best_f1 = -1.0
 
 for name, mdl in clf_models.items():
-    pipe = Pipeline(steps=[("preprocess", pre_clf), ("model", mdl)])
-    pipe.fit(Xc_train, yc_train)
-    pred = pipe.predict(Xc_test)
-    f1 = float(f1_score(yc_test, pred, average="macro"))
+    with mlflow.start_run(run_name=f"severity_{name}"):
+        pipe = Pipeline(steps=[("preprocess", pre_clf), ("model", mdl)])
+        pipe.fit(Xc_train, yc_train)
+        pred = pipe.predict(Xc_test)
+        f1 = float(f1_score(yc_test, pred, average="macro"))
+        precision = float(precision_score(yc_test, pred, average="macro", zero_division=0))
+        recall = float(recall_score(yc_test, pred, average="macro", zero_division=0))
+
+        mlflow.log_param("task", "severity_classification")
+        mlflow.log_param("model_name", name)
+        mlflow.log_param("test_size", 0.2)
+        mlflow.log_metric("f1_macro", f1)
+        mlflow.log_metric("precision_macro", precision)
+        mlflow.log_metric("recall_macro", recall)
+        mlflow.sklearn.log_model(pipe, name="model")
+
     if f1 > best_f1:
         best_f1 = f1
         best_clf_name = name

@@ -9,6 +9,7 @@ It uses:
 
 - FastAPI for serving predictions
 - scikit-learn for training
+- MLflow for experiment tracking
 - DVC for data/model version control
 - Git for code version control
 
@@ -83,6 +84,31 @@ python retrain_models.py
 ```
 
 This creates/updates model `.pkl` files in the project root.
+Each training candidate is also logged to MLflow in the `defect_prediction` experiment.
+
+## MLflow Experiment Tracking
+
+Run training to log experiments:
+
+```powershell
+python retrain_models.py
+```
+
+Start MLflow UI:
+
+```powershell
+mlflow ui --backend-store-uri ./mlruns --port 5000
+```
+
+Open:
+
+- MLflow UI: `http://127.0.0.1:5000`
+
+Logged items per run:
+
+- Parameters: task, model_name, test_size
+- Metrics: `rmse` (regression) or `f1_macro` (classification)
+- Artifacts: serialized sklearn pipeline via MLflow model logging
 
 After retraining, update DVC metadata:
 
