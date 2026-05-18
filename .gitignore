@@ -56,3 +56,5 @@ artifacts/*.pkl
 
 # Local web cache/build outputs (if any in future)
 web/.cache/
+/artifacts
+/defects_data.csv
