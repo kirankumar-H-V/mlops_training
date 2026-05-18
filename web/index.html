@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Defects Model UI</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --ink: #1f2a44;
+      --muted: #62708a;
+      --brand: #006d77;
+      --brand-2: #83c5be;
+      --line: #d9e2f1;
+      --ok: #1b9e4b;
+      --err: #c0392b;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 15% 10%, #e3f6f5 0%, transparent 30%),
+        radial-gradient(circle at 85% 90%, #fef3c7 0%, transparent 25%),
+        var(--bg);
+      min-height: 100vh;
+      padding: 24px;
+    }
+
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      display: grid;
+      gap: 16px;
+    }
+
+    .hero {
+      background: linear-gradient(120deg, var(--brand), #0a9396);
+      color: #fff;
+      border-radius: 16px;
+      padding: 20px 24px;
+      box-shadow: 0 10px 24px rgba(0, 40, 60, 0.18);
+    }
+
+    .hero h1 { margin: 0 0 6px; font-size: 1.4rem; }
+    .hero p { margin: 0; opacity: 0.95; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(240px, 1fr));
+      gap: 12px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    input, select {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 9px 10px;
+      font-size: 0.95rem;
+      background: #fff;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      border: 0;
+      background: var(--brand);
+      color: #fff;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    button.alt { background: #334155; }
+    button:hover { filter: brightness(1.05); }
+
+    .hint {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .result {
+      margin-top: 10px;
+      padding: 10px;
+      border-radius: 10px;
+      background: #f8fafc;
+      border: 1px dashed var(--line);
+      white-space: pre-wrap;
+      word-break: break-word;
+      min-height: 48px;
+    }
+
+    .ok { color: var(--ok); }
+    .err { color: var(--err); }
+
+    @media (max-width: 760px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="hero">
+      <h1>Defects Prediction Console</h1>
+      <p>Choose a model first, then enter only the features relevant to that model.</p>
+    </section>
+
+    <section class="card">
+      <div class="grid" style="margin-bottom: 12px;">
+        <div>
+          <label for="modelSelect">Choose ML Model</label>
+          <select id="modelSelect">
+            <option value="repair">Repair Cost Regressor</option>
+            <option value="severity">Severity Classifier</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div data-model="repair,severity">
+          <label for="product_id">product_id</label>
+          <input id="product_id" type="text" placeholder="P1001" />
+        </div>
+        <div data-model="repair,severity">
+          <label for="defect_type">defect_type</label>
+          <input id="defect_type" type="text" placeholder="Crack" />
+        </div>
+        <div data-model="repair,severity">
+          <label for="defect_location">defect_location</label>
+          <input id="defect_location" type="text" placeholder="Line-A" />
+        </div>
+        <div data-model="repair,severity">
+          <label for="inspection_method">inspection_method</label>
+          <input id="inspection_method" type="text" placeholder="Visual" />
+        </div>
+        <div data-model="repair">
+          <label for="severity">severity</label>
+          <input id="severity" type="text" placeholder="High" />
+        </div>
+        <div data-model="severity">
+          <label for="repair_cost">repair_cost</label>
+          <input id="repair_cost" type="number" step="0.01" placeholder="250.0" />
+        </div>
+        <div data-model="repair,severity">
+          <label for="defect_year">defect_year</label>
+          <input id="defect_year" type="number" placeholder="2026" />
+        </div>
+        <div data-model="repair,severity">
+          <label for="defect_month">defect_month</label>
+          <input id="defect_month" type="number" min="1" max="12" placeholder="5" />
+        </div>
+        <div data-model="repair,severity">
+          <label for="defect_dayofweek">defect_dayofweek (0=Mon)</label>
+          <input id="defect_dayofweek" type="number" min="0" max="6" placeholder="1" />
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="btnPredict" type="button">Predict</button>
+        <button id="btnClear" type="button" class="alt">Clear Inputs</button>
+      </div>
+
+      <div id="modelHint" class="hint"></div>
+
+      <div id="status" class="result">Ready.</div>
+    </section>
+  </main>
+
+  <script>
+    const MODEL_CONFIG = {
+      repair: {
+        name: "Repair Cost Regressor",
+        endpoint: "/predict/repair-cost",
+        fields: [
+          "product_id",
+          "defect_type",
+          "defect_location",
+          "inspection_method",
+          "severity",
+          "defect_year",
+          "defect_month",
+          "defect_dayofweek"
+        ]
+      },
+      severity: {
+        name: "Severity Classifier",
+        endpoint: "/predict/severity",
+        fields: [
+          "product_id",
+          "defect_type",
+          "defect_location",
+          "inspection_method",
+          "repair_cost",
+          "defect_year",
+          "defect_month",
+          "defect_dayofweek"
+        ]
+      }
+    };
+
+    function getValue(id) {
+      const el = document.getElementById(id);
+      const v = el.value;
+      return v === "" ? null : v;
+    }
+
+    function maybeNumber(v) {
+      if (v === null) return null;
+      const n = Number(v);
+      return Number.isFinite(n) ? n : v;
+    }
+
+    function getSelectedModelKey() {
+      return document.getElementById("modelSelect").value;
+    }
+
+    function renderFormForModel(modelKey) {
+      const cfg = MODEL_CONFIG[modelKey];
+      const status = document.getElementById("status");
+      const hint = document.getElementById("modelHint");
+
+      document.querySelectorAll("[data-model]").forEach((el) => {
+        const models = el.getAttribute("data-model").split(",");
+        const visible = models.includes(modelKey);
+        el.style.display = visible ? "block" : "none";
+      });
+
+      hint.textContent =
+        cfg.name + " selected. Only relevant features are shown.";
+      status.className = "result";
+      status.textContent = "Ready for " + cfg.name + ".";
+    }
+
+    function buildPayload(modelKey) {
+      const cfg = MODEL_CONFIG[modelKey];
+      const allData = {
+        product_id: getValue("product_id"),
+        defect_type: getValue("defect_type"),
+        defect_location: getValue("defect_location"),
+        inspection_method: getValue("inspection_method"),
+        severity: getValue("severity"),
+        repair_cost: maybeNumber(getValue("repair_cost")),
+        defect_year: maybeNumber(getValue("defect_year")),
+        defect_month: maybeNumber(getValue("defect_month")),
+        defect_dayofweek: maybeNumber(getValue("defect_dayofweek"))
+      };
+
+      const cleaned = {};
+      for (const feature of cfg.fields) {
+        const v = allData[feature];
+        if (v !== null && v !== "") {
+          cleaned[feature] = v;
+        }
+      }
+
+      return { rows: [cleaned] };
+    }
+
+    async function callApi() {
+      const modelKey = getSelectedModelKey();
+      const cfg = MODEL_CONFIG[modelKey];
+      const path = cfg.endpoint;
+
+      const status = document.getElementById("status");
+      status.className = "result";
+      status.textContent = "Calling " + path + " ...";
+
+      try {
+        const res = await fetch(path, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(buildPayload(modelKey))
+        });
+
+        const text = await res.text();
+        let body;
+        try { body = JSON.parse(text); } catch (_) { body = text; }
+
+        if (!res.ok) {
+          status.className = "result err";
+          status.textContent = "Request failed (" + res.status + ")\n" + JSON.stringify(body, null, 2);
+          return;
+        }
+
+        status.className = "result ok";
+        status.textContent = JSON.stringify(body, null, 2);
+      } catch (err) {
+        status.className = "result err";
+        status.textContent = "Connection error: " + err;
+      }
+    }
+
+    function clearInputs() {
+      document.querySelectorAll("input").forEach((el) => {
+        el.value = "";
+      });
+      document.getElementById("status").className = "result";
+      document.getElementById("status").textContent = "Inputs cleared.";
+    }
+
+    document.getElementById("modelSelect").addEventListener("change", (e) => {
+      renderFormForModel(e.target.value);
+    });
+    document.getElementById("btnPredict").addEventListener("click", callApi);
+    document.getElementById("btnClear").addEventListener("click", clearInputs);
+
+    renderFormForModel(getSelectedModelKey());
+  </script>
+</body>
+</html>
