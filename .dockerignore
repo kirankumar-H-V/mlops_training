@@ -1,0 +1,16 @@
+.git
+.dvc
+.dvcignore
+mlruns
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+*.ipynb
+defects_data.csv
+*.dvc
+artifacts/
+.venv
+venv
+env
+ENV

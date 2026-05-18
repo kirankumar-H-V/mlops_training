@@ -10,7 +10,7 @@ from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
-MODEL_SEARCH_DIR = "."
+MODEL_SEARCH_DIR = os.getenv("MODEL_SEARCH_DIR", ".")
 
 REPAIR_FEATURES = [
     "product_id",
@@ -43,10 +43,12 @@ app = FastAPI(title="Defects ML API", version="1.0.0")
 
 
 def _find_model(pattern: str) -> str:
-    files = sorted(glob.glob(os.path.join(MODEL_SEARCH_DIR, pattern)))
-    if not files:
-        raise FileNotFoundError(f"No model found for pattern: {pattern}")
-    return files[0]
+    search_dirs = [MODEL_SEARCH_DIR, "web"]
+    for model_dir in search_dirs:
+        files = sorted(glob.glob(os.path.join(model_dir, pattern)))
+        if files:
+            return files[0]
+    raise FileNotFoundError(f"No model found for pattern: {pattern}")
 
 
 def _load_pickle(path: str):

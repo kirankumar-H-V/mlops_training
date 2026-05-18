@@ -133,6 +133,40 @@ Open:
 - Health: `http://127.0.0.1:8000/health`
 - Swagger docs: `http://127.0.0.1:8000/docs`
 
+## Docker Deployment
+
+Build image:
+
+```powershell
+docker build -t defects-api:latest .
+```
+
+Run container:
+
+```powershell
+docker run --rm -p 8000:8000 defects-api:latest
+```
+
+Open:
+
+- App UI: `http://127.0.0.1:8000/`
+- Health: `http://127.0.0.1:8000/health`
+- Swagger docs: `http://127.0.0.1:8000/docs`
+
+Optional model path override:
+
+```powershell
+docker run --rm -p 8000:8000 -e MODEL_SEARCH_DIR=. defects-api:latest
+```
+
+Docker Compose (easy management):
+
+```powershell
+docker compose up --build -d
+docker compose logs -f
+docker compose down
+```
+
 ## Prediction Endpoints
 
 ### POST `/predict/repair-cost`
