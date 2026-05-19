@@ -1,0 +1,475 @@
+aiohappyeyeballs==2.6.1
+
+aiohttp==3.13.5
+
+aiohttp-retry==2.9.1
+
+aiosignal==1.4.0
+
+alembic==1.18.4
+
+amqp==5.3.1
+
+annotated-doc==0.0.4
+
+annotated-types==0.7.0
+
+antlr4-python3-runtime==4.9.3
+
+anyio==4.13.0
+
+appdirs==1.4.4
+
+argon2-cffi==25.1.0
+
+argon2-cffi-bindings==25.1.0
+
+arrow==1.4.0
+
+asttokens @ file:///C:/Users/task_177313515777345/croot/asttokens_1773135664785/work
+
+async-lru==2.3.0
+
+asyncssh==2.23.0
+
+atpublic==7.0.0
+
+attrs==26.1.0
+
+babel==2.18.0
+
+beautifulsoup4==4.14.3
+
+billiard==4.2.4
+
+bleach==6.3.0
+
+blinker==1.9.0
+
+cachetools==7.1.2
+
+celery==5.6.3
+
+certifi==2026.4.22
+
+cffi @ file:///C:/miniconda3/conda-bld/cffi_1761832792955/work
+
+charset-normalizer==3.4.7
+
+click==8.4.0
+
+click-didyoumean==0.3.1
+
+click-plugins==1.1.1.2
+
+click-repl==0.3.0
+
+cloudpickle==3.1.2
+
+colorama @ file:///C:/Users/dev-admin/perseverance-python-buildout/croot/colorama_1729036581634/work
+
+comm @ file:///C:/miniconda3/conda-bld/comm_1763119281973/work
+
+configobj==5.0.9
+
+contourpy @ file:///C:/miniconda3/conda-bld/contourpy_1763643940481/work
+
+cryptography==46.0.7
+
+cycler @ file:///C:/Users/task_176606794865467/croot/cycler_1766068048113/work
+
+databricks-sdk==0.109.0
+
+debugpy @ file:///C:/miniconda3/conda-bld/debugpy_1762421658007/work
+
+decorator @ file:///C:/miniconda3/conda-bld/decorator_1757341249916/work
+
+defusedxml==0.7.1
+
+dictdiffer==0.9.0
+
+diskcache==5.6.3
+
+distro==1.9.0
+
+docker==7.1.0
+
+dpath==2.2.0
+
+dulwich==1.2.1
+
+dvc==3.67.1
+
+dvc-data==3.18.3
+
+dvc-http==2.32.0
+
+dvc-objects==5.2.0
+
+dvc-render==1.0.2
+
+dvc-studio-client==0.22.0
+
+dvc-task==0.40.2
+
+entrypoints==0.4
+
+executing @ file:///C:/miniconda3/conda-bld/executing_1757061255268/work
+
+fastapi==0.136.1
+
+fastjsonschema==2.21.2
+
+filelock==3.29.0
+
+Flask==3.1.3
+
+flask-cors==6.0.2
+
+flatten-dict==0.5.0
+
+flufl.lock==9.1.0
+
+fonttools @ file:///C:/Users/task_177425653248209/croot/fonttools_1774256605286/work
+
+fqdn==1.5.1
+
+frozenlist==1.8.0
+
+fsspec==2026.4.0
+
+funcy==2.0
+
+gitdb==4.0.12
+
+GitPython==3.1.50
+
+google-auth==2.53.0
+
+grandalf==0.8
+
+graphene==3.4.3
+
+graphql-core==3.2.8
+
+graphql-relay==3.2.0
+
+greenlet==3.5.0
+
+gto==1.9.0
+
+h11==0.16.0
+
+httpcore==1.0.9
+
+httptools==0.7.1
+
+httpx==0.28.1
+
+huey==2.6.0
+
+hydra-core==1.3.2
+
+idna==3.15
+
+importlib_metadata==8.7.1
+
+ipykernel @ file:///C:/Users/task_177261242941432/croot/ipykernel_1772612527953/work
+
+ipython @ file:///C:/b/abs_8eyhzleyrk/croot/ipython_1734548134403/work
+
+ipywidgets==8.1.8
+
+isoduration==20.11.0
+
+iterative-telemetry==0.0.10
+
+itsdangerous==2.2.0
+
+jedi @ file:///C:/Users/task_177868159554526/croot/jedi_1778681782559/work
+
+Jinja2==3.1.6
+
+joblib @ file:///C:/Users/task_176786735513374/croot/joblib_1767868143118/work
+
+json5==0.14.0
+
+jsonpointer==3.1.1
+
+jsonschema==4.26.0
+
+jsonschema-specifications==2025.9.1
+
+jupyter-events==0.12.1
+
+jupyter-lsp==2.3.1
+
+jupyter_client @ file:///C:/Users/task_176839910383316/croot/jupyter_client_1768399226683/work
+
+jupyter_core @ file:///C:/miniconda3/conda-bld/jupyter_core_1764588349507/work
+
+jupyter_server==2.18.2
+
+jupyter_server_terminals==0.5.4
+
+jupyterlab==4.5.7
+
+jupyterlab_pygments==0.3.0
+
+jupyterlab_server==2.28.0
+
+jupyterlab_widgets==3.0.16
+
+kiwisolver @ file:///C:/miniconda3/conda-bld/kiwisolver_1764159357446/work
+
+kombu==5.6.2
+
+lark==1.3.1
+
+Mako==1.3.12
+
+markdown-it-py==4.2.0
+
+MarkupSafe==3.0.3
+
+matplotlib==3.10.9
+
+matplotlib-inline @ file:///C:/miniconda3/conda-bld/matplotlib-inline_1762779276169/work
+
+mdurl==0.1.2
+
+mistune==3.2.1
+
+mkl-service==2.5.2
+
+mkl_fft @ file:///C:/Users/task_177730052164139/croot/mkl_fft_1777300596437/work
+
+mkl_random @ file:///C:/miniconda3/conda-bld/mkl_random_1761593076691/work
+
+mlflow==3.12.0
+
+mlflow-skinny==3.12.0
+
+mlflow-tracing==3.12.0
+
+multidict==6.7.1
+
+nbclient==0.10.4
+
+nbconvert==7.17.1
+
+nbformat==5.10.4
+
+nest_asyncio @ file:///C:/Users/dev-admin/perseverance-python-buildout/croot/nest-asyncio_1729042999160/work
+
+networkx==3.6.1
+
+notebook==7.5.6
+
+notebook_shim==0.2.4
+
+numpy @ file:///C:/Users/task_177618878104266/croot/numpy_and_numpy_base_1776188884726/work/dist/numpy-2.4.4-cp313-cp313-win_amd64.whl#sha256=0ded8f933eafcc7d3aadab80713bd85a8beffd73bb32d4e698b507ee69dfd839
+
+omegaconf==2.3.0
+
+opentelemetry-api==1.41.1
+
+opentelemetry-proto==1.41.1
+
+opentelemetry-sdk==1.41.1
+
+opentelemetry-semantic-conventions==0.62b1
+
+orjson==3.11.9
+
+packaging==26.0
+
+pandas==2.3.3
+
+pandocfilters==1.5.1
+
+parso @ file:///C:/Users/task_177867415893348/croot/parso_1778674231626/work
+
+pathspec==1.1.1
+
+pillow @ file:///C:/Users/task_177797437579578/croot/pillow_1777974486868/work
+
+platformdirs @ file:///C:/Users/task_177365232702842/croot/platformdirs_1773652999051/work
+
+prettytable==3.17.0
+
+prometheus_client==0.25.0
+
+prompt_toolkit @ file:///C:/miniconda3/conda-bld/prompt-toolkit_1761745018781/work
+
+propcache==0.5.2
+
+protobuf==6.33.6
+
+psutil @ file:///C:/miniconda3/conda-bld/psutil_1761896538278/work
+
+pure_eval @ file:///C:/miniconda3/conda-bld/pure_eval_1757067099531/work
+
+pyarrow==23.0.1
+
+pyasn1==0.6.3
+
+pyasn1_modules==0.4.2
+
+pycparser @ file:///C:/Users/task_177495971170849/croot/pycparser_1774959815978/work
+
+pydantic==2.13.4
+
+pydantic-settings==2.14.1
+
+pydantic_core==2.46.4
+
+pydot==4.0.1
+
+pygit2==1.19.2
+
+Pygments @ file:///C:/Users/task_177512670754876/croot/pygments_1775127039781/work
+
+pygtrie==2.5.0
+
+pyparsing @ file:///C:/miniconda3/conda-bld/pyparsing_1763974011379/work
+
+PyQt5==5.15.11
+
+PyQt5_sip @ file:///C:/miniconda3/conda-bld/pyqt-split_1764009081060/work/pyqt_sip
+
+python-dateutil @ file:///C:/Users/dev-admin/perseverance-python-buildout/croot/python-dateutil_1729038406576/work
+
+python-dotenv==1.2.2
+
+python-json-logger==4.1.0
+
+pytz==2026.2
+
+pywin32 @ file:///C:/b/abs_6c9w_vp9zi/croot/pywin32_1754670534373/work
+
+pywinpty==3.0.3
+
+PyYAML==6.0.3
+
+pyzmq @ file:///C:/miniconda3/conda-bld/pyzmq_1762375609051/work
+
+referencing==0.37.0
+
+requests==2.34.2
+
+rfc3339-validator==0.1.4
+
+rfc3986-validator==0.1.1
+
+rfc3987-syntax==1.1.0
+
+rich==15.0.0
+
+rpds-py==0.30.0
+
+ruamel.yaml==0.19.1
+
+scikit-learn @ file:///C:/Users/task_176609792356807/croot/scikit-learn_1766098034453/work
+
+scipy @ file:///C:/Users/task_177627760127473/croot/scipy_1776277711548/work/dist/scipy-1.17.1-cp313-cp313-win_amd64.whl#sha256=d056816a7bc9365f3a47d8c02bf45bf0a1637bf582fbecf1d10c59cd1eb098f9
+
+scmrepo==3.6.2
+
+seaborn @ file:///C:/b/abs_0bv5x0ucxb/croot/seaborn_1749110315600/work
+
+semver==3.0.4
+
+Send2Trash==2.1.0
+
+setuptools==82.0.1
+
+shellingham==1.5.4
+
+shortuuid==1.0.13
+
+shtab==1.8.0
+
+sip @ file:///C:/b/abs_f6ow8vlbb7/croot/sip_1756224172742/work
+
+six @ file:///C:/b/abs_149wuyuo1o/croot/six_1744271521515/work
+
+skops==0.14.0
+
+smmap==5.0.3
+
+soupsieve==2.8.3
+
+SQLAlchemy==2.0.49
+
+sqlparse==0.5.5
+
+sqltrie==0.11.2
+
+stack_data @ file:///C:/miniconda3/conda-bld/stack_data_1757067051197/work
+
+starlette==0.52.1
+
+tabulate==0.10.0
+
+terminado==0.18.1
+
+threadpoolctl @ file:///C:/miniconda3/conda-bld/threadpoolctl_1764361788000/work
+
+tinycss2==1.4.0
+
+tomlkit==0.15.0
+
+tornado @ file:///C:/Users/task_177430355453247/croot/tornado_1774303656987/work
+
+tqdm==4.67.3
+
+traitlets @ file:///C:/Users/task_177874328623145/croot/traitlets_1778743408260/work
+
+typer==0.25.1
+
+typing-inspection==0.4.2
+
+typing_extensions==4.15.0
+
+tzdata @ file:///home/task_177806041933677/croot/python-tzdata_1778060738968/work
+
+tzlocal==5.3.1
+
+uri-template==1.3.0
+
+urllib3==2.7.0
+
+uvicorn==0.47.0
+
+vine==5.1.0
+
+voluptuous==0.16.0
+
+waitress==3.0.2
+
+watchfiles==1.2.0
+
+wcwidth @ file:///C:/Users/task_176777896000262/croot/wcwidth_1767779216794/work
+
+webcolors==25.10.0
+
+webencodings==0.5.1
+
+websocket-client==1.9.0
+
+websockets==16.0
+
+Werkzeug==3.1.8
+
+wheel==0.46.3
+
+widgetsnbextension==4.0.15
+
+yarl==1.23.0
+
+zc.lockfile==4.0
+
+zipp==3.23.1
+
+

@@ -167,6 +167,140 @@ docker compose logs -f
 docker compose down
 ```
 
+If build fails on `pip install` in corporate networks:
+
+```powershell
+copy .env.example .env
+```
+
+Then set in `.env`:
+
+- `PIP_INDEX_URL` to your organization package index URL
+- `PIP_TRUSTED_HOST` to your package host
+- `HTTP_PROXY` / `HTTPS_PROXY` if your network requires proxy
+
+Rebuild:
+
+```powershell
+docker compose build --no-cache
+docker compose up
+```
+
+## True LoRA Fine-Tuning Workflow (Transformers + PEFT)
+
+For true weight-level fine-tuning (LoRA adapters), use the second-stage pipeline:
+
+Install LoRA dependencies:
+
+```powershell
+python -m pip install -r requirements-lora.txt
+```
+
+Train LoRA adapter using generated JSONL data:
+
+```powershell
+python true_lora_pipeline.py train --base-model meta-llama/Llama-2-7b-hf
+```
+
+Merge LoRA adapter into a full model:
+
+```powershell
+python true_lora_pipeline.py merge --base-model meta-llama/Llama-2-7b-hf
+```
+
+Convert merged model to GGUF (requires llama.cpp clone):
+
+```powershell
+python true_lora_pipeline.py gguf --llama-cpp-dir C:/tools/llama.cpp
+```
+
+Create a local Ollama model from GGUF:
+
+```powershell
+python true_lora_pipeline.py ollama --create --model-name defects-llama2-lora
+```
+
+Notes:
+
+- Ensure you have permission to use the specified base model.
+- On CPU-only machines, LoRA training will be very slow; prefer GPU.
+- If your model requires HF auth, run `huggingface-cli login` first.
+
+## Runbook: Fine-Tune Then Docker Package
+
+Follow these steps in order to fine-tune and then package/run the API in Docker.
+
+### 1. Activate environment and install dependencies
+
+```powershell
+conda activate mlops-eda
+python -m pip install -r requirements-api.txt
+python -m pip install -r requirements-lora.txt
+```
+
+### 2. Build SFT JSONL data for Ollama workflow
+
+```powershell
+python finetune_ollama2_pipeline.py --base-model llama2 --custom-model defects-llama2
+```
+
+Artifacts created in `ollama_finetune/`:
+
+- `train.jsonl`
+- `valid.jsonl`
+- `Modelfile`
+
+### 3. (Option A) Fast Ollama adaptation (no weight training)
+
+```powershell
+ollama create defects-llama2 -f ollama_finetune/Modelfile
+ollama run defects-llama2
+```
+
+### 4. (Option B) True LoRA fine-tuning + export
+
+```powershell
+python true_lora_pipeline.py train --base-model meta-llama/Llama-2-7b-hf
+python true_lora_pipeline.py merge --base-model meta-llama/Llama-2-7b-hf
+python true_lora_pipeline.py gguf --llama-cpp-dir C:/tools/llama.cpp
+python true_lora_pipeline.py ollama --create --model-name defects-llama2-lora
+```
+
+### 5. Local evaluation before Docker packaging
+
+Start API locally:
+
+```powershell
+uvicorn api:app --host 0.0.0.0 --port 8000 --reload
+```
+
+Evaluate model (`defects-llama2` or `defects-llama2-lora`):
+
+```powershell
+Invoke-RestMethod -Method POST -Uri "http://127.0.0.1:8000/evaluate/ollama" -ContentType "application/json" -Body '{"model_name":"defects-llama2","max_samples":50}'
+```
+
+### 6. Package and run with Docker Compose
+
+```powershell
+docker compose up --build -d
+docker compose logs -f
+```
+
+The compose file already sets `OLLAMA_HOST=http://host.docker.internal:11434` so the container can call Ollama running on the host.
+
+### 7. Trigger evaluation in Dockerized API
+
+```powershell
+Invoke-RestMethod -Method POST -Uri "http://127.0.0.1:8000/evaluate/ollama" -ContentType "application/json" -Body '{"model_name":"defects-llama2","max_samples":50}'
+```
+
+### 8. Stop Docker services
+
+```powershell
+docker compose down
+```
+
 ## Prediction Endpoints
 
 ### POST `/predict/repair-cost`
@@ -210,6 +344,36 @@ Request body:
   ]
 }
 ```
+
+### POST `/evaluate/ollama`
+
+Evaluates a fine-tuned Ollama model on JSONL data (default: `ollama_finetune/valid.jsonl`) and returns:
+
+- Severity metrics: `f1_macro`, `precision_macro`, `recall_macro`
+- Repair cost metrics: `mae`, `rmse`
+- Coverage/failure counts
+
+Request body:
+
+```json
+{
+  "model_name": "defects-llama2",
+  "eval_jsonl_path": "ollama_finetune/valid.jsonl",
+  "ollama_host": "http://127.0.0.1:11434",
+  "timeout": 120,
+  "max_samples": 50
+}
+```
+
+PowerShell test call:
+
+```powershell
+Invoke-RestMethod -Method POST -Uri "http://127.0.0.1:8000/evaluate/ollama" -ContentType "application/json" -Body '{"model_name":"defects-llama2","max_samples":30}'
+```
+
+Docker note:
+
+- In Docker Compose, API defaults to `OLLAMA_HOST=http://host.docker.internal:11434` so containerized API can reach Ollama running on host.
 
 ## Optional: Add a DVC Remote
 

@@ -10,7 +10,10 @@ from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
+from ollama_eval import evaluate_ollama_model
+
 MODEL_SEARCH_DIR = os.getenv("MODEL_SEARCH_DIR", ".")
+OLLAMA_HOST = os.getenv("OLLAMA_HOST", "http://127.0.0.1:11434")
 
 REPAIR_FEATURES = [
     "product_id",
@@ -37,6 +40,14 @@ SEVERITY_FEATURES = [
 
 class BatchPredictionRequest(BaseModel):
     rows: List[Dict[str, Any]] = Field(..., min_length=1)
+
+
+class OllamaEvaluationRequest(BaseModel):
+    model_name: str = Field(..., min_length=1)
+    eval_jsonl_path: str = "ollama_finetune/valid.jsonl"
+    ollama_host: str = OLLAMA_HOST
+    timeout: int = Field(default=120, ge=1, le=600)
+    max_samples: int | None = Field(default=None, ge=1)
 
 
 app = FastAPI(title="Defects ML API", version="1.0.0")
@@ -168,3 +179,26 @@ def predict_severity(request: BatchPredictionRequest) -> Dict[str, Any]:
         }
     except Exception as e:
         raise HTTPException(status_code=400, detail=f"Prediction failed: {e}")
+
+
+@app.post("/evaluate/ollama")
+def evaluate_ollama(request: OllamaEvaluationRequest) -> Dict[str, Any]:
+    try:
+        if not os.path.exists(request.eval_jsonl_path):
+            raise HTTPException(
+                status_code=404,
+                detail=f"Evaluation dataset not found: {request.eval_jsonl_path}",
+            )
+
+        result = evaluate_ollama_model(
+            model_name=request.model_name,
+            eval_jsonl_path=request.eval_jsonl_path,
+            ollama_host=request.ollama_host,
+            timeout=request.timeout,
+            max_samples=request.max_samples,
+        )
+        return {"status": "ok", "metrics": result}
+    except HTTPException:
+        raise
+    except Exception as e:
+        raise HTTPException(status_code=400, detail=f"Evaluation failed: {e}")

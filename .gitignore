@@ -57,5 +57,4 @@ mlruns/
 # Local web cache/build outputs (if any in future)
 web/.cache/
 /defects_data.csv
-/repair_cost_LinearRegression.pkl
-/severity_LogisticRegression.pkl
+

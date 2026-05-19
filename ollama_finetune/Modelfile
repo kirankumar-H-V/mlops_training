@@ -1,0 +1,306 @@
+FROM llama2
+
+SYSTEM """You are a manufacturing quality assistant. Given defect attributes, predict both targets as strict JSON with keys 'severity' and 'repair_cost'. Allowed severity labels are Minor, Moderate, and Critical. repair_cost must be a number rounded to 2 decimals. Return only JSON and no extra text."""
+PARAMETER temperature 0.1
+PARAMETER top_p 0.9
+PARAMETER num_ctx 4096
+
+MESSAGE user """Predict severity and repair_cost for this defect record:
+- product_id: 59
+- defect_type: Functional
+- defect_location: Component
+- inspection_method: Visual Inspection
+- defect_year: 2024
+- defect_month: 5
+- defect_dayofweek: 4"""
+MESSAGE assistant """{"severity": "Moderate", "repair_cost": 698.16}"""
+
+MESSAGE user """Predict severity and repair_cost for this defect record:
+- product_id: 41
+- defect_type: Functional
+- defect_location: Surface
+- inspection_method: Visual Inspection
+- defect_year: 2024
+- defect_month: 4
+- defect_dayofweek: 3"""
+MESSAGE assistant """{"severity": "Moderate", "repair_cost": 27.9}"""
+
+MESSAGE user """Predict severity and repair_cost for this defect record:
+- product_id: 64
+- defect_type: Structural
+- defect_location: Internal
+- inspection_method: Manual Testing
+- defect_year: 2024
+- defect_month: 3
+- defect_dayofweek: 4"""
+MESSAGE assistant """{"severity": "Minor", "repair_cost": 436.79}"""
+
+MESSAGE user """Predict severity and repair_cost for this defect record:
+- product_id: 36
+- defect_type: Structural
+- defect_location: Surface
+- inspection_method: Visual Inspection
+- defect_year: 2024
+- defect_month: 3
+- defect_dayofweek: 4"""
+MESSAGE assistant """{"severity": "Minor", "repair_cost": 893.77}"""
+
+MESSAGE user """Predict severity and repair_cost for this defect record:
+- product_id: 58
+- defect_type: Structural
+- defect_location: Surface
+- inspection_method: Manual Testing
+- defect_year: 2024
+- defect_month: 6
+- defect_dayofweek: 2"""
+MESSAGE assistant """{"severity": "Critical", "repair_cost": 753.89}"""
+
+MESSAGE user """Predict severity and repair_cost for this defect record:
+- product_id: 77
+- defect_type: Cosmetic
+- defect_location: Internal
+- inspection_method: Manual Testing
+- defect_year: 2024
+- defect_month: 2
+- defect_dayofweek: 5"""
+MESSAGE assistant """{"severity": "Minor", "repair_cost": 336.75}"""
+
+MESSAGE user """Predict severity and repair_cost for this defect record:
+- product_id: 70
+- defect_type: Structural
+- defect_location: Component
+- inspection_method: Automated Testing
+- defect_year: 2024
+- defect_month: 1
+- defect_dayofweek: 6"""
+MESSAGE assistant """{"severity": "Moderate", "repair_cost": 660.05}"""
+
+MESSAGE user """Predict severity and repair_cost for this defect record:
+- product_id: 42
+- defect_type: Functional
+- defect_location: Component
+- inspection_method: Manual Testing
+- defect_year: 2024
+- defect_month: 1
+- defect_dayofweek: 6"""
+MESSAGE assistant """{"severity": "Minor", "repair_cost": 543.93}"""
+
+MESSAGE user """Predict severity and repair_cost for this defect record:
+- product_id: 18
+- defect_type: Cosmetic
+- defect_location: Internal
+- inspection_method: Manual Testing
+- defect_year: 2024
+- defect_month: 3
+- defect_dayofweek: 1"""
+MESSAGE assistant """{"severity": "Critical", "repair_cost": 422.03}"""
+
+MESSAGE user """Predict severity and repair_cost for this defect record:
+- product_id: 14
+- defect_type: Cosmetic
+- defect_location: Surface
+- inspection_method: Visual Inspection
+- defect_year: 2024
+- defect_month: 2
+- defect_dayofweek: 5"""
+MESSAGE assistant """{"severity": "Minor", "repair_cost": 132.39}"""
+
+MESSAGE user """Predict severity and repair_cost for this defect record:
+- product_id: 64
+- defect_type: Structural
+- defect_location: Surface
+- inspection_method: Automated Testing
+- defect_year: 2024
+- defect_month: 1
+- defect_dayofweek: 0"""
+MESSAGE assistant """{"severity": "Moderate", "repair_cost": 81.33}"""
+
+MESSAGE user """Predict severity and repair_cost for this defect record:
+- product_id: 77
+- defect_type: Functional
+- defect_location: Component
+- inspection_method: Manual Testing
+- defect_year: 2024
+- defect_month: 6
+- defect_dayofweek: 6"""
+MESSAGE assistant """{"severity": "Critical", "repair_cost": 916.1}"""
+
+MESSAGE user """Predict severity and repair_cost for this defect record:
+- product_id: 61
+- defect_type: Functional
+- defect_location: Component
+- inspection_method: Visual Inspection
+- defect_year: 2024
+- defect_month: 2
+- defect_dayofweek: 1"""
+MESSAGE assistant """{"severity": "Minor", "repair_cost": 694.29}"""
+
+MESSAGE user """Predict severity and repair_cost for this defect record:
+- product_id: 81
+- defect_type: Functional
+- defect_location: Internal
+- inspection_method: Manual Testing
+- defect_year: 2024
+- defect_month: 3
+- defect_dayofweek: 5"""
+MESSAGE assistant """{"severity": "Critical", "repair_cost": 803.54}"""
+
+MESSAGE user """Predict severity and repair_cost for this defect record:
+- product_id: 18
+- defect_type: Cosmetic
+- defect_location: Component
+- inspection_method: Visual Inspection
+- defect_year: 2024
+- defect_month: 2
+- defect_dayofweek: 6"""
+MESSAGE assistant """{"severity": "Minor", "repair_cost": 309.32}"""
+
+MESSAGE user """Predict severity and repair_cost for this defect record:
+- product_id: 62
+- defect_type: Structural
+- defect_location: Surface
+- inspection_method: Automated Testing
+- defect_year: 2024
+- defect_month: 4
+- defect_dayofweek: 4"""
+MESSAGE assistant """{"severity": "Minor", "repair_cost": 81.91}"""
+
+MESSAGE user """Predict severity and repair_cost for this defect record:
+- product_id: 67
+- defect_type: Functional
+- defect_location: Component
+- inspection_method: Automated Testing
+- defect_year: 2024
+- defect_month: 1
+- defect_dayofweek: 4"""
+MESSAGE assistant """{"severity": "Critical", "repair_cost": 749.01}"""
+
+MESSAGE user """Predict severity and repair_cost for this defect record:
+- product_id: 9
+- defect_type: Functional
+- defect_location: Component
+- inspection_method: Manual Testing
+- defect_year: 2024
+- defect_month: 1
+- defect_dayofweek: 5"""
+MESSAGE assistant """{"severity": "Moderate", "repair_cost": 572.08}"""
+
+MESSAGE user """Predict severity and repair_cost for this defect record:
+- product_id: 28
+- defect_type: Functional
+- defect_location: Surface
+- inspection_method: Manual Testing
+- defect_year: 2024
+- defect_month: 2
+- defect_dayofweek: 1"""
+MESSAGE assistant """{"severity": "Moderate", "repair_cost": 584.54}"""
+
+MESSAGE user """Predict severity and repair_cost for this defect record:
+- product_id: 68
+- defect_type: Cosmetic
+- defect_location: Component
+- inspection_method: Automated Testing
+- defect_year: 2024
+- defect_month: 5
+- defect_dayofweek: 4"""
+MESSAGE assistant """{"severity": "Minor", "repair_cost": 952.79}"""
+
+MESSAGE user """Predict severity and repair_cost for this defect record:
+- product_id: 55
+- defect_type: Functional
+- defect_location: Internal
+- inspection_method: Manual Testing
+- defect_year: 2024
+- defect_month: 1
+- defect_dayofweek: 1"""
+MESSAGE assistant """{"severity": "Critical", "repair_cost": 295.41}"""
+
+MESSAGE user """Predict severity and repair_cost for this defect record:
+- product_id: 94
+- defect_type: Functional
+- defect_location: Surface
+- inspection_method: Automated Testing
+- defect_year: 2024
+- defect_month: 4
+- defect_dayofweek: 0"""
+MESSAGE assistant """{"severity": "Minor", "repair_cost": 451.46}"""
+
+MESSAGE user """Predict severity and repair_cost for this defect record:
+- product_id: 44
+- defect_type: Cosmetic
+- defect_location: Surface
+- inspection_method: Visual Inspection
+- defect_year: 2024
+- defect_month: 6
+- defect_dayofweek: 4"""
+MESSAGE assistant """{"severity": "Minor", "repair_cost": 74.81}"""
+
+MESSAGE user """Predict severity and repair_cost for this defect record:
+- product_id: 98
+- defect_type: Functional
+- defect_location: Internal
+- inspection_method: Visual Inspection
+- defect_year: 2024
+- defect_month: 3
+- defect_dayofweek: 1"""
+MESSAGE assistant """{"severity": "Minor", "repair_cost": 791.72}"""
+
+MESSAGE user """Predict severity and repair_cost for this defect record:
+- product_id: 8
+- defect_type: Cosmetic
+- defect_location: Component
+- inspection_method: Manual Testing
+- defect_year: 2024
+- defect_month: 4
+- defect_dayofweek: 5"""
+MESSAGE assistant """{"severity": "Moderate", "repair_cost": 178.3}"""
+
+MESSAGE user """Predict severity and repair_cost for this defect record:
+- product_id: 38
+- defect_type: Functional
+- defect_location: Component
+- inspection_method: Visual Inspection
+- defect_year: 2024
+- defect_month: 2
+- defect_dayofweek: 4"""
+MESSAGE assistant """{"severity": "Critical", "repair_cost": 613.47}"""
+
+MESSAGE user """Predict severity and repair_cost for this defect record:
+- product_id: 53
+- defect_type: Cosmetic
+- defect_location: Surface
+- inspection_method: Automated Testing
+- defect_year: 2024
+- defect_month: 3
+- defect_dayofweek: 5"""
+MESSAGE assistant """{"severity": "Moderate", "repair_cost": 736.75}"""
+
+MESSAGE user """Predict severity and repair_cost for this defect record:
+- product_id: 4
+- defect_type: Functional
+- defect_location: Component
+- inspection_method: Automated Testing
+- defect_year: 2024
+- defect_month: 3
+- defect_dayofweek: 2"""
+MESSAGE assistant """{"severity": "Minor", "repair_cost": 644.51}"""
+
+MESSAGE user """Predict severity and repair_cost for this defect record:
+- product_id: 95
+- defect_type: Functional
+- defect_location: Internal
+- inspection_method: Visual Inspection
+- defect_year: 2024
+- defect_month: 4
+- defect_dayofweek: 3"""
+MESSAGE assistant """{"severity": "Critical", "repair_cost": 378.29}"""
+
+MESSAGE user """Predict severity and repair_cost for this defect record:
+- product_id: 97
+- defect_type: Structural
+- defect_location: Internal
+- inspection_method: Manual Testing
+- defect_year: 2024
+- defect_month: 1
+- defect_dayofweek: 5"""
+MESSAGE assistant """{"severity": "Critical", "repair_cost": 617.35}"""
